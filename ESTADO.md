@@ -9,7 +9,7 @@
   pelo túnel da 49374, no PC e no Mac), com o gateway de reserva. Aberto: a página que não divide
   palavra com o pedido ("balancete" contra "fechamento") fica de fora.
 - Pendência do Mac (18/11/2026): o container não foi recriado porque um `claude auth login` espera o
-  João num tmux (`claude-vps-login`). A 49374 roda lá num `ssh -N -L` à parte, aberto à mão, que some
+  joaosavi num tmux (`claude-vps-login`). A 49374 roda lá num `ssh -N -L` à parte, aberto à mão, que some
   na próxima recriação. Quando o login não for mais preciso: fechar o tmux, rodar `agent host install
   mac` (o `container/update` recria com o `entrypoint` novo, que leva a 49374 no túnel padrão) e
   conferir `curl 127.0.0.1:49374/healthz` dentro do container.
@@ -23,7 +23,7 @@
   ficou de fora porque a busca sem modelo não errou muito (todo caso com ao menos uma página certa).
 - Tokens estimados a 2 caracteres por token (18/11): o count_tokens deu 2,11 em 8 páginas em português.
   Com 3 o teto estourava uns 40%.
-- Texto do recall como sugestão (1.10.1, 18/11, pedido do João): o bloco diz que as páginas são
+- Texto do recall como sugestão (1.10.1, 18/11, pedido do joaosavi): o bloco diz que as páginas são
   palpite do hook, que ele erra e deixa página de fora, e manda o agente buscar com `memory_query` sem
   se limitar ao que veio. Por quê: página que o hook não trouxe não pode parecer inexistente.
 - Página grande entra pelo resumo (1.11.0, 18/11): o texto antes do primeiro subtítulo, até 800
@@ -31,7 +31,7 @@
   (6.031 tokens) entrava cortada e tomava o teto sozinha.
 - Projeto da sessão pelo `.ai-memory.toml` e pelo `projectsFile` (1.12.0, 18/11): a pasta mais funda
   primeiro, até 3 projetos.
-- O nativo no lugar do global-memory (1.13.0, 18/11, João: "vamos usar oq o ai-memory faz"): o índice
+- O nativo no lugar do global-memory (1.13.0, 18/11, joaosavi: "vamos usar oq o ai-memory faz"): o índice
   injetado, a seção de memória reescrita e a guarda do índice saíram. Ficou só o recall, que o
   ai-memory 3.5.0 não tem (o `UserPromptSubmit` dele só devolve o resumo depois de compactar, o aviso
   de caixa e o brief da troca de projeto). O título curto que só o índice tinha foi para o frontmatter

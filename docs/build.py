@@ -78,7 +78,6 @@ def md(text):
 
 def mod_page(name):
     raw = open(f'{MODS}/{name}/README.md').read()
-    raw = raw.replace('joaosavi/claude-devcontainer', REPO)
     raw = re.sub(r'^# .*\n', '', raw, count=1)
     return md(raw)
 

@@ -3,7 +3,7 @@
   "version": "1.13.0",
   "description": "Searches the ai-memory server for the words of each request and adds the best matching memory pages to it, as the hook's suggestions, without a model. Reaches the server through the ai-memory CLI, or through an MCP gateway when that fails.",
   "author": {
-    "name": "João Savi",
+    "name": "joaosavi",
     "url": "https://github.com/joaosavi"
   },
   "homepage": "https://github.com/joaosavi/cockpit/tree/main/recall",
