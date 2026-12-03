@@ -3,7 +3,7 @@
   "version": "1.3.0",
   "description": "Notices when the agent goes in circles (repeated fix attempts on one file, the same error coming back, the same call repeated) and tells it to stop and change approach; refuses nothing.",
   "author": {
-    "name": "João Savi",
+    "name": "joaosavi",
     "url": "https://github.com/joaosavi"
   },
   "homepage": "https://github.com/joaosavi/cockpit/tree/main/loop-breaker",

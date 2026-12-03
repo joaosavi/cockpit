@@ -211,7 +211,7 @@ export function tomlProject(raw: string): string | null {
 }
 
 // The projects of a projects file, `{ "<name>": { "path": "~/folder" } }`, whose folder holds `cwd`,
-// the deepest folder first: ~/getdemo/financeiro gives financeiro-getdemo, then getdemo.
+// the deepest folder first: ~/org-exemplo/projeto-a gives projeto-a, then org-exemplo.
 export function projectsAt(raw: string, cwd: string, home: string | undefined): string[] {
   let parsed: unknown
   try {

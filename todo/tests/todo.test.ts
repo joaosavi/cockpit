@@ -75,7 +75,7 @@ test('the priority and the state come from the metadata, then from the subject',
     t('1', '[a] no tag at all'),
     t('2', '[b] P2 fila: disk cleanup'),
     t('3', '[c] P1 fila: role hierarchy'),
-    t('4', '[joao] P0 espera: yes to resend the report'),
+    t('4', '[dono] P0 espera: yes to resend the report'),
     t('5', '[d] P0 Next 16.3.8 to 16.4.2', 'in_progress', { state: 'andamento' }),
     t('6', '[e] P1 andamento: review', 'in_progress'),
     t('7', '[f] wrong tag', 'pending', { priority: 'P2', state: 'espera' }),
@@ -98,10 +98,10 @@ test('past 30 tasks the note cuts by priority and counts the rest', () => {
 test('the notes list open tasks in id order and say nothing about an empty list', () => {
   const open = [
     { id: '2', subject: '[refactor] port main', description: '', status: 'in_progress' as const },
-    { id: '10', subject: '[tcc] title', description: '', status: 'pending' as const },
+    { id: '10', subject: '[projeto-a] title', description: '', status: 'pending' as const },
   ]
   expect(openTasksNote({ list: 'demerzel', open: [], when: 'start' })).toBe(null)
-  expect(openTasksNote({ list: 'demerzel', open, when: 'compaction' })).toContain('in_progress (1):\n#2 [in_progress] [refactor] port main\npending (1):\n#10 [pending] [tcc] title')
+  expect(openTasksNote({ list: 'demerzel', open, when: 'compaction' })).toContain('in_progress (1):\n#2 [in_progress] [refactor] port main\npending (1):\n#10 [pending] [projeto-a] title')
   expect(promptContext({ list: 'demerzel', open: [], archived: [], remind: false })).toBe(null)
   expect(promptContext({ list: 'demerzel', open: [], archived: [], remind: true })).toContain('becomes a task (TaskCreate) before any other work')
 })
@@ -109,19 +109,19 @@ test('the notes list open tasks in id order and say nothing about an empty list'
 test('at start the open tasks go in as a note, and completed ones go to the archive and stay on disk', async ($, on) => {
   const s = scene({
     [`${LIST}/1.json`]: task('1', '[refactor] port main', 'in_progress'),
-    [`${LIST}/2.json`]: task('2', '[tcc] new title', 'completed'),
+    [`${LIST}/2.json`]: task('2', '[projeto-a] new title', 'completed'),
     [`${LIST}/.lock`]: '',
   })
   prepare(on, s)
   await $.session.start(start)
   expect(s.appended).toHaveLength(1)
   expect(s.appended[0]).toContain('#1 [in_progress] [refactor] port main')
-  expect(s.appended[0]).not.toContain('tcc')
+  expect(s.appended[0]).not.toContain('projeto-a')
   expect(s.removed).toEqual([])
   expect(s.files.has(`${LIST}/2.json`)).toBe(true)
   const archived = (s.files.get(ARCHIVE) ?? '').trim().split('\n').map((l): unknown => JSON.parse(l))
   expect(archived).toEqual([
-    { at: '2026-10-22T13:00:00.000Z', session: 'abcdef12', event: 'archived', list: 'demerzel', id: '2', subject: '[tcc] new title', description: 'about [tcc] new title' },
+    { at: '2026-10-22T13:00:00.000Z', session: 'abcdef12', event: 'archived', list: 'demerzel', id: '2', subject: '[projeto-a] new title', description: 'about [projeto-a] new title' },
   ])
 })
 
@@ -139,9 +139,9 @@ test('a prompt from the user carries the rule, and the open tasks; a peer messag
   const first = await $.prompt.submit({ text: 'new request', wait: false, origin: { kind: 'bridge' } })
   expect(first).toMatchObject({ context: [expect.stringContaining('before any other work')] })
   expect(first).toMatchObject({ context: [expect.stringContaining('#4 [pending] [docs] guide')] })
-  s.files.set(`${LIST}/5.json`, task('5', '[zippi] issue', 'pending'))
+  s.files.set(`${LIST}/5.json`, task('5', '[org-exemplo] issue', 'pending'))
   const changed = await $.prompt.submit({ text: 'another', wait: false, origin: { kind: 'composer' } })
-  expect(changed).toMatchObject({ context: [expect.stringContaining('pending (2):\n#4 [pending] [docs] guide\n#5 [pending] [zippi] issue')] })
+  expect(changed).toMatchObject({ context: [expect.stringContaining('pending (2):\n#4 [pending] [docs] guide\n#5 [pending] [org-exemplo] issue')] })
   s.files.set(`${LIST}/4.json`, task('4', '[docs] guide', 'completed'))
   const closed = await $.prompt.submit({ text: 'and now', wait: false, origin: { kind: 'composer' } })
   expect(closed).toMatchObject({ context: [expect.stringContaining('Completed and archived since the last prompt:\n#4 [docs] guide\nOpen tasks now:\npending (1):\n#5')] })
@@ -177,12 +177,12 @@ test('with archive off, a completed task stays in the list', { options: { archiv
 })
 
 test('after a compaction the open tasks are the last message', async ($, on) => {
-  const s = scene({ [`${LIST}/7.json`]: task('7', '[zippi] issue 282', 'pending') })
+  const s = scene({ [`${LIST}/7.json`]: task('7', '[org-exemplo] issue 282', 'pending') })
   prepare(on, s)
   on('session.compact', () => ({ messages: [{ role: 'user' as const, text: 'summary', toolUses: [] }] }))
   await $.session.start(start)
   const r = await $.session.compact({ trigger: 'auto', messages: [{ role: 'user', text: 'old', toolUses: [] }] })
-  expect(r).toMatchObject({ messages: [{ text: 'summary' }, { role: 'user', text: expect.stringContaining('#7 [pending] [zippi] issue 282') }] })
+  expect(r).toMatchObject({ messages: [{ text: 'summary' }, { role: 'user', text: expect.stringContaining('#7 [pending] [org-exemplo] issue 282') }] })
   const pre = await $.session.compact({ trigger: 'precompute', messages: [{ role: 'user', text: 'old', toolUses: [] }] })
   expect(Reflect.get(pre, 'messages')).toHaveLength(1)
 })
@@ -218,15 +218,15 @@ test('a panel that drifted from the disk gets the TaskUpdate calls that bring it
   const panel = {
     '1': { subject: '[next-cve] P0 Next', status: 'in_progress' },
     '15': { subject: '15', status: 'completed' },
-    '17': { subject: '[tcc] old subject', status: 'in_progress' },
+    '17': { subject: '[projeto-a] old subject', status: 'in_progress' },
     '20': { subject: '[x] same', status: 'pending' },
   }
-  const disk = [t('17', '[tcc] new subject', 'in_progress'), t('20', '[x] same', 'pending'), t('21', '[y] by a script', 'pending'), t('22', '[z] closed', 'completed')]
+  const disk = [t('17', '[projeto-a] new subject', 'in_progress'), t('20', '[x] same', 'pending'), t('21', '[y] by a script', 'pending'), t('22', '[z] closed', 'completed')]
   expect(panelCalls({ panel, disk, expired: new Set(['22']) })).toEqual([
     { taskId: '1', status: 'deleted' },
     { taskId: '15', status: 'deleted' },
     { taskId: '22', status: 'deleted' },
-    { taskId: '17', subject: '[tcc] new subject' },
+    { taskId: '17', subject: '[projeto-a] new subject' },
     { taskId: '21', subject: '[y] by a script', status: 'pending' },
   ])
 })

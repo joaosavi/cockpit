@@ -3,7 +3,7 @@
   "version": "1.7.2",
   "description": "Hides every secret value in tool output as <hidden:NAME> before the agent reads it, MCP and subagent output included, and writes the real value back when the agent puts the placeholder into a .env or secrets file.",
   "author": {
-    "name": "João Savi",
+    "name": "joaosavi",
     "url": "https://github.com/joaosavi"
   },
   "homepage": "https://github.com/joaosavi/cockpit/tree/main/secret-guard",

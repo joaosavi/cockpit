@@ -1,7 +1,7 @@
 {
   "name": "cockpit",
   "owner": {
-    "name": "João Savi"
+    "name": "joaosavi"
   },
   "description": "Mods for Claude Code: guards that keep the agent out of trouble, and instruments that show where the session stands",
   "plugins": [

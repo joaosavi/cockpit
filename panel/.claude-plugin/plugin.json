@@ -3,7 +3,7 @@
   "version": "1.7.0",
   "description": "A local web page with a card for every Claude Code session on this machine: whether it waits for you, what it needs, what it is doing, with a summary from claude -p every few minutes and a refresh button.",
   "author": {
-    "name": "João Savi",
+    "name": "joaosavi",
     "url": "https://github.com/joaosavi"
   },
   "homepage": "https://github.com/joaosavi/cockpit/tree/main/panel",

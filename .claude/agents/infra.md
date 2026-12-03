@@ -29,10 +29,10 @@ A entrega fecha quando todos os itens abaixo estão feitos:
    linha do diário em `~/.local/state/mods/<mod>/`. Com efeito colateral (mensagem, escrita fora do
    diário), use o `--simular` ou o modo seco da ferramenta.
 4. Doc no mesmo commit: o README do mod, a linha dele no `README.md` da raiz quando o que ele faz muda,
-   e a doc da VPS que descreve o mod (`~/claude-devcontainer/docs/`).
+   e a doc do harness que descreve o mod (a pasta `docs/` do repo do harness).
 5. Release pelo `python3 release.py <versão>`, que sobe a versão de cada mod mudado: sem versão nova a
    atualização não chega a quem já instalou. O repo é só `main`, sem PR: commit `Cockpit <versão>: <o que
-   mudou>` como João Savi `<64634342+joaosavi@users.noreply.github.com>`, tag `cockpit-v<versão>` e push
+   mudou>` com a identidade de commit do dono (`joaosavi`, `<64634342+joaosavi@users.noreply.github.com>`), tag `cockpit-v<versão>` e push
    da `main` e da tag.
 6. Instalação conferida nas três máquinas: VPS, PC e Mac. Em cada uma, `claude plugin marketplace update
    cockpit` e `claude plugin update <mod>@cockpit`, e depois `claude plugin list` mostrando a versão nova.
