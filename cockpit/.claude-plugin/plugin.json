@@ -1,6 +1,6 @@
 {
   "name": "cockpit",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "description": "Installs every Cockpit mod at once: the usage-limit and secret guards, the session panel, the HUD, the spinner status line, memory recall and the task list.",
   "author": {
     "name": "joaosavi",

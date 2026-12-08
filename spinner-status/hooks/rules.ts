@@ -43,13 +43,8 @@ const TIPS = [
   '/panel opens a web page with every session on this machine and what each one needs from you',
   '/hud opens the full view: model, context, plan limits, memory and live tools',
   '/limit shows the 5-hour and 7-day usage limits and what is being held back',
-  '/ram shows the memory headroom of each group before heavy commands',
-  'memory-guard runs typecheck, tests and builds with one process when memory is tight',
-  'loop-breaker warns the agent when it repeats the same error or the same call',
   'secret-guard hides secret values as <hidden:NAME> before the agent reads them',
-  'pipefail keeps a test piped into tail or head from passing when it failed',
   'usage-limit pauses at 98% of the plan limit and resumes when the window resets',
-  'collision-guard warns when another session edited the same file, and holds git add -A over its edits',
 ] as const
 
 export function catalog(): readonly string[] {

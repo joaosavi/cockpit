@@ -16,6 +16,9 @@
 
 ## Decisões
 
+- As dicas do `spinner-status` deixam de citar os mods que saíram na 1.14.0 (1.14.1, 08/12/2026, t-879c1978): `/ram`,
+  `memory-guard`, `loop-breaker`, `pipefail` e `collision-guard`. Por quê: a dica mandava usar mod que o marketplace não
+  tem mais.
 - Os 5 mods de guarda saem do Cockpit (1.14.0, 08/12/2026, joaosavi: "A. Tirar os 5 do Cockpit"): skill-loader, loop-breaker,
   collision-guard, memory-guard e pipefail. Por quê: desde 19/11 o harness os roda por hook próprio, a cópia daqui parou em
   03/12 e ficava para trás. O hud e o panel seguem lendo o diário deles em `~/.local/state/mods/`, que o harness grava.
