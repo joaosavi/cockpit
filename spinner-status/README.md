@@ -41,9 +41,7 @@ The `mode` option picks what the line shows. The default is `mixed`.
 | `summary` | The session summary only. Before the first reply, the spinner shows nothing extra | One per turn |
 
 The catalog has one tip for each command and mod of the `cockpit` marketplace: `/panel`, `/hud`,
-`/limit`, `/ram`, and what `memory-guard`,
-`loop-breaker`, `secret-guard`, `pipefail` and `usage-limit` do. It is a static list in
-`hooks/rules.ts`.
+`/limit`, and what `secret-guard` and `usage-limit` do. It is a static list in `hooks/rules.ts`.
 
 ## Options
 

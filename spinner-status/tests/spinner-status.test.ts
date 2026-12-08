@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 import type { SessionMessage } from 'claude-code'
-import { clean, DEFAULT_MODEL, drawn, EXCERPT_CHARS, excerpt, kindFor, label, lineFor, options, parseLines, prompt, rotatedTip, SWAP_MS, system } from '../hooks/rules.ts'
+import { catalog, clean, DEFAULT_MODEL, drawn, EXCERPT_CHARS, excerpt, kindFor, label, lineFor, options, parseLines, prompt, rotatedTip, SWAP_MS, system } from '../hooks/rules.ts'
 
 const USAGE = { input_tokens: 900, output_tokens: 40, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
 const REPLY = 'NOW: Running the tests after the fix to the date filter\nTIP: /panel opens a web page with every session on this machine'
@@ -16,6 +16,12 @@ function assistant(text: string): SessionMessage {
 const SESSION: SessionMessage[] = [user('Fix the date filter'), assistant('Found it: the filter drops the last day.'), user('Run the tests')]
 
 // --- the rules ---
+
+test('the catalog leaves out the guard mods that left the marketplace in 1.14.0', () => {
+  const gone = /\/ram|memory-guard|loop-breaker|pipefail|collision-guard/
+  expect(catalog().filter((t) => gone.test(t))).toEqual([])
+  expect(catalog().length).toBeGreaterThan(0)
+})
 
 test('options fall back to their defaults', () => {
   expect(options(undefined)).toEqual({ enabled: true, mode: 'mixed', model: DEFAULT_MODEL })
