@@ -1,6 +1,6 @@
 {
   "name": "hud",
-  "version": "1.8.1",
+  "version": "1.14.0",
   "description": "A heads-up display under or above the prompt: model, branch, context and plan limits, and memory headroom. /hud opens the full view",
   "author": {
     "name": "joaosavi"

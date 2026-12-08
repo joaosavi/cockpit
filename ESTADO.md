@@ -16,6 +16,9 @@
 
 ## Decisões
 
+- Os 5 mods de guarda saem do Cockpit (1.14.0, 08/12/2026, joaosavi: "A. Tirar os 5 do Cockpit"): skill-loader, loop-breaker,
+  collision-guard, memory-guard e pipefail. Por quê: desde 19/11 o harness os roda por hook próprio, a cópia daqui parou em
+  03/12 e ficava para trás. O hud e o panel seguem lendo o diário deles em `~/.local/state/mods/`, que o harness grava.
 - Recall sem modelo (18/11): FTS global com peso 2, busca do projeto (FTS, entidade, grafo e vetor) com
   peso 0,5 pela posição, palavra do pedido no nome do arquivo ou no título com peso 1, corte em 60% do
   primeiro. Por quê: a busca fundida sozinha pôs uma página esperada em 1º em 2 de 8 casos, e o vetor

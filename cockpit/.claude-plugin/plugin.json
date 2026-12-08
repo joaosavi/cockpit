@@ -1,7 +1,7 @@
 {
   "name": "cockpit",
-  "version": "1.13.0",
-  "description": "Installs every Cockpit mod at once: the usage-limit, memory, skill, loop, secret, collision and pipefail guards, the session panel, the HUD, the spinner status line and the task list.",
+  "version": "1.14.0",
+  "description": "Installs every Cockpit mod at once: the usage-limit and secret guards, the session panel, the HUD, the spinner status line, memory recall and the task list.",
   "author": {
     "name": "joaosavi",
     "url": "https://github.com/joaosavi"
@@ -18,15 +18,10 @@
   ],
   "dependencies": [
     "usage-limit",
-    "memory-guard",
-    "skill-loader",
-    "loop-breaker",
     "secret-guard",
-    "pipefail",
     "panel",
     "hud",
     "spinner-status",
-    "collision-guard",
     "recall",
     "todo"
   ]
