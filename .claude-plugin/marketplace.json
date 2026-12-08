@@ -8,7 +8,7 @@
     {
       "name": "cockpit",
       "source": "./cockpit",
-      "description": "Installs every Cockpit mod at once: the usage-limit, memory, skill, loop, secret, collision and pipefail guards, the session panel, the HUD, the spinner status line and the task list."
+      "description": "Installs every Cockpit mod at once: the usage-limit and secret guards, the session panel, the HUD, the spinner status line, memory recall and the task list."
     },
     {
       "name": "usage-limit",
@@ -16,29 +16,9 @@
       "description": "Keeps the account usage limit from running out mid-task, with separate limits for the 5-hour and the 7-day windows: one subagent at a time (90% and 97%), a commit of the work in progress (97% and 98%), a pause that keeps the rest for you (98% and 99%), each one switchable, and an automatic resume when the window resets."
     },
     {
-      "name": "memory-guard",
-      "source": "./memory-guard",
-      "description": "Keeps typecheck, build, test and Playwright runs under the memory limit, the tightest cgroup limit on Linux or the machine's memory on Linux, macOS and Windows: runs them with one process, waits for memory or refuses, and reruns a command killed with exit 137."
-    },
-    {
-      "name": "skill-loader",
-      "source": "./skill-loader",
-      "description": "Loads the right skill at the right moment, so CLAUDE.md needs no load-this-skill rules: typescript-best-practices for .ts, writing-for-agents for SKILL.md, AGENTS.md and CLAUDE.md, domain-modeling for CONTEXT.md and ADRs, technical-writing for READMEs, commits and PRs, and a diagnosing-bugs reminder when you paste an error."
-    },
-    {
-      "name": "loop-breaker",
-      "source": "./loop-breaker",
-      "description": "Notices when the agent goes in circles (repeated fix attempts on one file, the same error coming back, the same call repeated) and tells it to stop and change approach; refuses nothing."
-    },
-    {
       "name": "secret-guard",
       "source": "./secret-guard",
       "description": "Hides every secret value in tool output as <hidden:NAME> before the agent reads it, MCP and subagent output included, and writes the real value back when the agent puts the placeholder into a .env or secrets file."
-    },
-    {
-      "name": "pipefail",
-      "source": "./pipefail",
-      "description": "Adds set -o pipefail to a command that pipes a test, typecheck or lint run into tail, head or grep, so a failing run cannot exit 0 and read as a pass."
     },
     {
       "name": "recall",
@@ -54,11 +34,6 @@
       "name": "hud",
       "source": "./hud",
       "description": "A heads-up display under or above the prompt: model, branch, context and plan limits, and memory headroom. /hud opens the full view"
-    },
-    {
-      "name": "collision-guard",
-      "source": "./collision-guard",
-      "description": "Warns when two Claude Code sessions on this machine edit the same file, and holds a git command once when it would stage, commit, stash or discard another session's uncommitted edits."
     },
     {
       "name": "spinner-status",

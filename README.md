@@ -1,8 +1,8 @@
 # Cockpit
 
-Mods for Claude Code. The guards keep the agent out of trouble: secrets in tool output, a pipe that hides a failed test, a memory limit that kills the build, a second session's edits swept into your commit. The instruments show where the session stands: a status line under the prompt, a one-line summary under the spinner, and a local web page with a card for every session on the machine.
+Mods for Claude Code. The guards keep the agent out of trouble: secrets in tool output, a plan limit that runs out mid-task. The instruments show where the session stands: a status line under the prompt, a one-line summary under the spinner, and a local web page with a card for every session on the machine.
 
-Each mod is a Claude Code plugin with TypeScript hooks and its own tests. The `cockpit` plugin installs all eleven at once.
+Each mod is a Claude Code plugin with TypeScript hooks and its own tests. The `cockpit` plugin installs all seven at once.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ The status line, the spinner line and the panes are part of Claude Code's termin
 
 Every mod runs on macOS, Windows and Linux. They are tested on Linux only. Two things differ:
 
-- `memory-guard` and the memory figure of the `hud` read cgroup limits and `/proc/meminfo` on Linux. On macOS they read `vm_stat` and on Windows PowerShell, and there they compare against the whole machine's memory. The macOS and Windows readings are tested only against simulated output.
+- The memory figure of the `hud` reads cgroup limits and `/proc/meminfo` on Linux. On macOS it reads `vm_stat` and on Windows PowerShell, and there it compares against the whole machine's memory. The macOS and Windows readings are tested only against simulated output.
 - The `panel` page shows memory by cgroup, systemd services and the share of CPU time spent waiting on disk only on Linux.
 
 The Limits section of each mod's README says what changes on each system.
@@ -43,10 +43,6 @@ The setup turns on auto-update for `cockpit`, so new versions install by themsel
 | Mod | What it does |
 | :- | :- |
 | `secret-guard` | Replaces every secret value in tool output with `<hidden:NAME>` before the agent reads it, and writes the real value back when the agent edits a `.env` file. |
-| `collision-guard` | Warns when another session on this machine edited the same file, and holds a git command once when it would stage, commit, stash or discard that session's uncommitted edits. |
-| `pipefail` | Adds `set -o pipefail;` to a test, typecheck or lint run piped into `tail`, `head` or `grep`, so a failed run cannot exit 0. |
-| `memory-guard` | Keeps typecheck, build, test and Playwright runs under the memory limit: it runs them with one process, waits, or refuses. It reruns a command killed with exit 137 with one process. |
-| `loop-breaker` | Tells the agent to stop and change approach when it repeats the same error, the same fix or the same call. |
 | `usage-limit` | Limits each plan window on its own: one subagent at a time (5-hour 90%, 7-day 97%), a work-in-progress commit (97%, 98%), a pause (98%, 99%), each switchable, and a resume when the window resets. |
 
 ### Instruments
@@ -56,7 +52,6 @@ The setup turns on auto-update for `cockpit`, so new versions install by themsel
 | `hud` | Model, project, git branch and PR, context window, plan limits and memory, in a status line under the prompt. Four styles. |
 | `spinner-status` | Replaces the tip under the spinner with one line from Haiku: where the session stands, or a tip about these mods. |
 | `panel` | A local web page with a card for every Claude Code session on this machine: its state, what it needs from you, the tool running now, what was done and the next step. `/panel` gives the address. |
-| `skill-loader` | Delivers the right skill when the agent touches a matching file or writes a commit, and reminds it to diagnose before fixing when you paste an error. |
 
 ### Memory
 
@@ -65,7 +60,7 @@ The setup turns on auto-update for `cockpit`, so new versions install by themsel
 | `recall` | Searches the [ai-memory](https://github.com/akitaonrails/ai-memory) server for the words of each request and adds the best matching memory pages to it, as the hook's suggestions, without a model. |
 | `todo` | Shows the open tasks of Claude Code's native task list at session start and on each prompt from you, reminds the agent that a new request becomes a task first, logs completed tasks to an archive, and keeps the Claude app's task panel in line with the task files. Newer models need `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` for the task tools. |
 
-To turn one mod off, set its **Enabled** option to off in `/config`, or `"enabled": false` under its `pluginConfigs` entry, and start a new session or run `/reload-plugins`. The guards also have one switch per step, such as the wait and the refusal of `memory-guard` or each signal of `loop-breaker`; each mod's README lists them. To remove a mod's hooks entirely, disable the bundle first and then the mod, because Claude Code refuses to disable a plugin that an enabled plugin requires: `claude plugin disable cockpit@cockpit && claude plugin disable pipefail@cockpit`.
+To turn one mod off, set its **Enabled** option to off in `/config`, or `"enabled": false` under its `pluginConfigs` entry, and start a new session or run `/reload-plugins`. The guards also have one switch per step, such as each threshold of `usage-limit`; each mod's README lists them. To remove a mod's hooks entirely, disable the bundle first and then the mod, because Claude Code refuses to disable a plugin that an enabled plugin requires: `claude plugin disable cockpit@cockpit && claude plugin disable spinner-status@cockpit`.
 
 ## Commands
 
@@ -74,7 +69,6 @@ To turn one mod off, set its **Enabled** option to off in `/config`, or `"enable
 | `/panel` | The address of the session page, and how many sessions need you. |
 | `/hud` | The full heads-up display in a pane. |
 | `/limit` | The 5-hour and 7-day usage limits, and what the mod holds back. |
-| `/ram` | Memory headroom per group, or of the machine, and the measured peak of each heavy command. |
 | `/cockpit:setup` | Runs the setup again, to change the style or any other choice. |
 
 ## Configure
@@ -94,7 +88,7 @@ Each mod's options are rows in `/config`. Each mod's README lists its options, w
 Some people run Claude Code on a remote Linux machine over SSH. The mods work the same there, and a few parts do more:
 
 - `panel` listens on `127.0.0.1` only. From your own computer, open an SSH tunnel, `ssh -N -L 7777:127.0.0.1:7777 <host>`, then open `http://localhost:7777`. In a session opened over SSH, `/panel` prints this command with the machine's name.
-- `memory-guard` reads the cgroup v2 memory limits, such as the ones a systemd service sets, and the panel shows each group's memory and the state of its systemd services.
+- The `hud` reads the cgroup v2 memory limits, such as the ones a systemd service sets, and the panel shows each group's memory and the state of its systemd services.
 - Every command answers in plain text, so it also works when you drive the session over Remote Control from claude.ai or the mobile app.
 
 ## Uninstall
@@ -108,4 +102,4 @@ Uninstalling the bundle leaves the mods installed. `claude plugin prune` removes
 
 ## License
 
-MIT. `skill-loader` ships skills by Matt Pocock under the MIT license. See `skill-loader/skills/NOTICE.md`.
+MIT.

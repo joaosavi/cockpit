@@ -87,11 +87,11 @@ def meta(name):
 # --- the pages -------------------------------------------------------------------------------
 
 GROUPS = [
-    ('Guards', 'Stop a mistake before it lands.', ['secret-guard', 'collision-guard', 'pipefail', 'memory-guard', 'loop-breaker', 'usage-limit']),
-    ('Instruments', 'Show where the session stands.', ['hud', 'spinner-status', 'panel', 'skill-loader']),
+    ('Guards', 'Stop a mistake before it lands.', ['secret-guard', 'usage-limit']),
+    ('Instruments', 'Show where the session stands.', ['hud', 'spinner-status', 'panel']),
     ('Memory', 'Carry what you learned into every session.', ['recall', 'todo']),
 ]
-COMMANDS = {'hud': ['/hud'], 'panel': ['/panel'], 'usage-limit': ['/limit'], 'memory-guard': ['/ram']}
+COMMANDS = {'hud': ['/hud'], 'panel': ['/panel'], 'usage-limit': ['/limit']}
 MODEL_TAGS = {'spinner-status': 'calls Haiku', 'panel': 'calls claude -p'}
 
 def term(lines, title='~/acme-api'):
@@ -136,7 +136,7 @@ def intro():
 <div class="pillars">{cards}</div>
 <p>Each mod is a Claude Code plugin with TypeScript hooks and its own tests. The <code>cockpit</code> plugin lists them all as dependencies, so one install brings the whole set. To leave one out, see <a href="#configuration-off">Turn one mod off</a>.</p>
 <h2 id="intro-how">How a mod works</h2>
-<p>Claude Code raises events as it works: a tool call, a prompt, a turn ending, a screen being drawn. A mod hooks those events in TypeScript and can change what happens. <code>secret-guard</code> rewrites a tool result before the agent reads it. <code>pipefail</code> rewrites a command before it runs. <code>hud</code> draws rows that Claude Code does not draw.</p>
+<p>Claude Code raises events as it works: a tool call, a prompt, a turn ending, a screen being drawn. A mod hooks those events in TypeScript and can change what happens. <code>secret-guard</code> rewrites a tool result before the agent reads it. <code>usage-limit</code> holds a tool call back near the plan limit. <code>hud</code> draws rows that Claude Code does not draw.</p>
 <p>Every mod runs inside Claude Code, with one exception: <code>panel</code> starts a small web server on <code>127.0.0.1</code>, so you can see every session from a browser. There is no account and no cloud service.</p>
 <h2 id="intro-panel">Every session on one page</h2>
 <p>The <code>panel</code> page puts every Claude Code session on the machine side by side: which ones wait for you, what each one needs, what the agent is doing now, and how the machine holds up. You can answer a session from the page.</p>
@@ -147,7 +147,7 @@ def intro():
   <a href="#install"><b>Install Cockpit</b><span>Two commands and a setup that asks four questions.</span></a>
   <a href="#first-session"><b>Your first session</b><span>What changes on screen, and the commands to try.</span></a>
   <a href="#panel-guide"><b>The session panel</b><span>Every session on one page, and how to answer one from it.</span></a>
-  <a href="#mods"><b>Browse the mods</b><span>Eleven mods, each with its options and its cost.</span></a>
+  <a href="#mods"><b>Browse the mods</b><span>Seven mods, each with its options and its cost.</span></a>
 </div>'''
 
 def install():
@@ -164,7 +164,7 @@ def install():
 <h2 id="install-os">macOS, Windows and Linux</h2>
 <p>Every mod runs on all three systems, and they are tested on Linux only. Two things differ:</p>
 <ul>
-<li><code>memory-guard</code> and the memory figure of the <code>hud</code> read cgroup limits and <code>/proc/meminfo</code> on Linux. On macOS they read <code>vm_stat</code> and on Windows PowerShell, and there they compare against the whole machine's memory. The macOS and Windows readings are tested only against simulated output.</li>
+<li>The memory figure of the <code>hud</code> reads cgroup limits and <code>/proc/meminfo</code> on Linux. On macOS it reads <code>vm_stat</code> and on Windows PowerShell, and there it compares against the whole machine's memory. The macOS and Windows readings are tested only against simulated output.</li>
 <li>The <code>panel</code> page shows memory by cgroup, systemd services and the share of CPU time spent waiting on disk only on Linux.</li>
 </ul>
 <p>On Windows, the setup points the status line at Node instead of the <code>.sh</code> script, because PowerShell cannot run a shell script. The Limits section of each mod's page says what changes on each system.</p>
@@ -204,7 +204,7 @@ def first_session():
 <tr><td><code>/limit</code></td><td>Both plan windows, when each resets, and what the mod holds back near the limit.</td></tr>
 <tr><td><code>/hud</code></td><td>The full heads-up display in a pane: session, limits, memory, what runs now, and today's mod actions.</td></tr>
 </tbody></table>
-<p>The guards stay quiet until they act. When one does, the agent reads a short note that starts with the mod's name, such as <code>pipefail:</code> or <code>collision-guard:</code>, and usually tells you about it.</p>'''
+<p>The guards stay quiet until they act. When one does, the agent reads a short note that starts with the mod's name, such as <code>usage-limit:</code> or <code>secret-guard:</code>, and usually tells you about it.</p>'''
 
 def panel_guide():
     return f'''
@@ -260,7 +260,7 @@ Environment=PANEL_CLAUDE=/home/you/.local/bin/claude
 Restart=always""", 'ini')}
 <p>Set <code>PANEL_GROUPS</code> to a comma-separated list of cgroup paths, such as <code>agents.slice</code>, to show those groups and everything under them on the page.</p>
 <h2 id="srv-memory">Memory limits</h2>
-<p>When sessions run under a cgroup v2 memory limit, as a systemd service or a container sets, <code>memory-guard</code> keeps heavy commands under the tightest limit, the <code>hud</code> shows the room left under it, <code>/ram</code> shows each group, and the panel shows each group's memory and the state of its systemd services.</p>
+<p>When sessions run under a cgroup v2 memory limit, as a systemd service or a container sets, the <code>hud</code> shows the room left under the tightest limit, and the panel shows each group's memory and the state of its systemd services.</p>
 <h2 id="srv-remote">Remote Control and tmux</h2>
 <p>Every Cockpit command also answers in plain text, so it works when you drive a session over Remote Control from claude.ai or the mobile app, where no pane is drawn. The panel links a session to claude.ai when the session runs with Remote Control. For a session that runs in tmux, its <b>tmux</b> button copies the command that attaches to its pane.</p>'''
 
@@ -290,7 +290,7 @@ def configuration():
 <p>Open <code>/config</code> and scroll to the mod. Each mod's page lists its options, their defaults and what they do. The status line picks up a change within five seconds; for the other mods, restart Claude Code or run <code>/reload-plugins</code>.</p>
 <h2 id="cfg-file">Set options in the settings file</h2>
 <p>The same options live under <code>pluginConfigs</code> in <code>~/.claude/settings.json</code>, keyed by <code>&lt;mod&gt;@cockpit</code>. This is useful to share a setup across machines:</p>
-{code(json.dumps({"pluginConfigs": {"hud@cockpit": {"options": {"style": "blocks", "icons": "unicode"}}, "usage-limit@cockpit": {"options": {"timeZone": "Europe/Lisbon"}}, "collision-guard@cockpit": {"options": {"git": "note"}}}}, indent=2), 'json')}
+{code(json.dumps({"pluginConfigs": {"hud@cockpit": {"options": {"style": "blocks", "icons": "unicode"}}, "usage-limit@cockpit": {"options": {"timeZone": "Europe/Lisbon"}}}}, indent=2), 'json')}
 <h2 id="cfg-setup">What the setup writes</h2>
 <table><thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead><tbody>
 <tr><td><code>statusLine</code></td><td>the <code>hud</code> script, <code>refreshInterval: 5</code></td><td>A plugin cannot draw under the prompt.</td></tr>
@@ -301,11 +301,11 @@ def configuration():
 <p>Run <code>/cockpit:setup</code> again at any time to change your answers. It reads what is set and asks only about what you want to change.</p>
 <h2 id="configuration-off">Turn one mod off</h2>
 <p>Every mod has an <b>Enabled</b> option in <code>/config</code>: turn it off, then start a new session or run <code>/reload-plugins</code>. The guards also have one switch per step, listed on each mod's page. To remove a mod's hooks entirely, disable the bundle first, then the mod, because Claude Code refuses to disable a plugin that an enabled plugin requires:</p>
-{code('claude plugin disable cockpit@cockpit' + chr(10) + 'claude plugin disable pipefail@cockpit')}
+{code('claude plugin disable cockpit@cockpit' + chr(10) + 'claude plugin disable spinner-status@cockpit')}
 <p>The other mods stay on. Enabling the bundle again turns the mod back on.</p>'''
 
 def mods_index():
-    out = '<p class="lead">Eleven mods in three groups. The <code>cockpit</code> bundle installs all of them.</p>'
+    out = '<p class="lead">Seven mods in three groups. The <code>cockpit</code> bundle installs all of them.</p>'
     for g, d, ms in GROUPS:
         gid = g.split()[0].lower()
         out += f'<h2 id="group-{gid}">{g}</h2><p>{d}</p><div class="modgrid">'
@@ -321,7 +321,6 @@ def commands():
     rows = [('/panel', 'panel', 'The address of the page with every session on this computer, and how many need you.'),
             ('/hud', 'hud', 'The full heads-up display in a pane: session, limits, memory, now, today.'),
             ('/limit', 'usage-limit', 'Both plan windows, their resets, and what the mod holds back.'),
-            ('/ram', 'memory-guard', 'Memory headroom per group, or of the machine, and the measured peak of each heavy command.'),
             ('/cockpit:setup', 'cockpit', 'Runs the setup again.')]
     body = ''.join(f'<tr><td><code>{html.escape(c)}</code></td><td><a href="#mod-{m}">{m}</a></td><td>{d}</td></tr>' if m != 'cockpit' else f'<tr><td><code>{c}</code></td><td>cockpit</td><td>{d}</td></tr>' for c, m, d in rows)
     return f'''<p class="lead">Every command Cockpit adds. Each one also answers in plain text, so it works where no pane is drawn, such as Remote Control.</p>
@@ -343,7 +342,6 @@ def privacy():
 <h2 id="priv-local">What stays on your machine</h2>
 <ul>
 <li><b>Diaries.</b> Every mod writes one line per action under <code>~/.local/state/mods/&lt;mod&gt;/</code>, and one summary per session. A diary never holds a secret value or a file's content.</li>
-<li><b>Session records.</b> <code>collision-guard</code> keeps the list of files each session edited, under <code>~/.local/state/mods/collision-guard/sessions/</code>, and removes it once the session has ended.</li>
 <li><b>Secrets.</b> <code>secret-guard</code> holds secret values in memory only, never on disk.</li>
 <li><b>The panel page.</b> <code>panel</code> keeps the last summary of each session under <code>~/.local/state/mods/panel/</code>. The page has no login and listens only on <code>127.0.0.1</code>. Anyone who can reach that port on the machine can read it and type into your sessions, so do not expose it.</li>
 </ul>'''
@@ -360,8 +358,6 @@ def troubleshooting():
         ('/panel says the page server is not running', '<p>The server starts when a session starts, unless <b>Start the page</b> (<code>autostart</code>) is off. Check that Python 3.9 or later is installed as <code>python3</code>, <code>python</code> or <code>py</code>, and that <code>curl</code> runs, then start a new session. The server writes its errors to <code>~/.local/state/mods/panel/server.log</code>. If a service manager runs the server, check the service.</p>'),
         ('The panel greys out the options of a session', '<p>The session has not checked its inbox in the last 15 seconds, usually because it loaded an older <code>panel</code> mod. Run <code>/reload-plugins</code> in that session.</p>'),
         ('The Mods drawer shows no memory or services box', '<p>That is expected on macOS and Windows. The page shows memory by group only for Linux cgroup v2 groups with a memory limit, and services only under systemd. Elsewhere it shows the machine\'s memory alone, in the header and the drawer.</p>'),
-        ('/ram says there is no memory reading', '<p><code>memory-guard</code> found no <code>/proc/meminfo</code>, and the system command failed: <code>sysctl</code> and <code>vm_stat</code> on macOS, or PowerShell on Windows, missing or slower than its timeout. Until a reading works, heavy commands run as written.</p>'),
-        ('A git command was refused with a list of files', '<p><code>collision-guard</code> held it, because another session on this machine has uncommitted edits in the same repo, under the paths the command names. Name your own files instead, or run the same command again within 2 minutes.</p>'),
     ]
     out = '<p class="lead">The problems people hit most, and the fix for each.</p>'
     for i, (q, a) in enumerate(items):
